@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OlaArte | Librería y Artesanías</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="topbar">
+    <button class="brand" data-go="inicio" aria-label="Ir al inicio">
+      <img src="logo.png" alt="OlaArte" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'OlaArte',className:'brand-text'}))">
+    </button>
+    <nav class="nav">
+      <button data-go="inicio">Inicio</button>
+      <button data-go="libros">Libros</button>
+      <button data-go="generos">Géneros</button>
+      <button data-go="buscador">Buscador</button>
+      <button data-go="recargas">Recargas</button>
+      <button data-go="fotocopias">Fotocopias</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PORTADA / INICIO -->
+    <section id="inicio" class="vista">
+      <div class="hero">
+        <img class="hero-logo" src="logo.png" alt="Logo OlaArte" onerror="this.style.display='none'">
+        <h1>Librería y Artesanías, Fotocopias e Impresiones</h1>
+        <p class="hero-sub">Recargas • Minutos · Corredor Comercial Local 5</p>
+      </div>
+
+      <h2 class="titulo-seccion">¿Qué estás buscando?</h2>
+      <div class="menu">
+        <button class="tarjeta azul" data-go="libros">
+          <span class="icono">📚</span>
+          <strong>Libros</strong>
+          <small>Todos los libros disponibles</small>
+        </button>
+        <button class="tarjeta naranja" data-go="generos">
+          <span class="icono">🗂️</span>
+          <strong>Géneros</strong>
+          <small>Explora por tipo de libro</small>
+        </button>
+        <button class="tarjeta azul" data-go="buscador">
+          <span class="icono">🔎</span>
+          <strong>Buscador</strong>
+          <small>Por título o por autor</small>
+        </button>
+        <button class="tarjeta naranja" data-go="recargas">
+          <span class="icono">📱</span>
+          <strong>Recargas de minutos</strong>
+          <small>Próximamente</small>
+        </button>
+        <button class="tarjeta azul" data-go="fotocopias">
+          <span class="icono">🖨️</span>
+          <strong>Fotocopias</strong>
+          <small>Escríbenos por WhatsApp</small>
+        </button>
+      </div>
+
+      <div class="centro">
+        <a class="btn-wsp" target="_blank" rel="noopener"
+           href="https://wa.me/573016566936?text=Hola%2C%20quiero%20comunicarme%20con%20el%20due%C3%B1o%20de%20OlaArte">
+          💬 Comunicarse con el dueño
+        </a>
+      </div>
+    </section>
+
+    <!-- LIBROS -->
+    <section id="libros" class="vista">
+      <h2 class="titulo-seccion">Todos los libros disponibles</h2>
+      <p id="resumen" class="resumen"></p>
+      <div id="lista-libros" class="grid"></div>
+    </section>
+
+    <!-- GÉNEROS -->
+    <section id="generos" class="vista">
+      <h2 class="titulo-seccion">Libros por género</h2>
+      <div id="panel-generos" class="menu"></div>
+
+      <div id="detalle-genero" hidden>
+        <button class="btn volver" id="volver-generos">← Todos los géneros</button>
+        <h3 id="titulo-genero" class="subtitulo"></h3>
+        <p id="resumen-genero" class="resumen"></p>
+        <div id="lista-genero" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- BUSCADOR -->
+    <section id="buscador" class="vista">
+      <h2 class="titulo-seccion">Buscador</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab activa" data-modo="titulo" role="tab">Buscar por título</button>
+        <button class="tab" data-modo="autor" role="tab">Buscar por autor</button>
+      </div>
+
+      <input id="q" class="campo" type="search" autocomplete="off"
+             placeholder="Escribe el título de un libro…">
+
+      <p id="info-busqueda" class="resumen"></p>
+      <div id="resultados" class="grid"></div>
+    </section>
+
+    <!-- RECARGAS -->
+    <section id="recargas" class="vista">
+      <div class="aviso">
+        <span class="icono grande">🚧</span>
+        <h2>Recargas de minutos</h2>
+        <p>Estamos trabajando en esto.</p>
+        <button class="btn" data-go="inicio">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- FOTOCOPIAS -->
+    <section id="fotocopias" class="vista">
+      <div class="aviso">
+        <span class="icono grande">🖨️</span>
+        <h2>Fotocopias</h2>
+        <p>Envíanos tu documento por WhatsApp y te atendemos.</p>
+        <a class="btn-wsp" target="_blank" rel="noopener"
+           href="https://wa.me/573193133369?text=Hola%2C%20quiero%20el%20servicio%20de%20fotocopias">
+          💬 Escribir por WhatsApp
+        </a>
+        <button class="btn" data-go="inicio">Volver al inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p><strong>OlaArte</strong> · Corredor Comercial Local 5</p>
+    <a class="btn-wsp pequeno" target="_blank" rel="noopener"
+       href="https://wa.me/573016566936?text=Hola%2C%20quiero%20comunicarme%20con%20el%20due%C3%B1o%20de%20OlaArte">
+      💬 Comunicarse con el dueño
+    </a>
+  </footer>
+
+  <!-- VENTANA CON LA DESCRIPCIÓN DEL LIBRO -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+    <div class="modal-caja">
+      <button class="modal-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <span id="m-genero" class="genero"></span>
+      <h3 id="m-titulo"></h3>
+      <p id="m-autor" class="autor"></p>
+      <p id="m-desc" class="m-desc"></p>
+      <p id="m-nota" class="nota"></p>
+      <p id="m-cant" class="m-cant"></p>
+      <a id="m-wsp" class="btn-wsp" target="_blank" rel="noopener" href="#">💬 Preguntar por este libro</a>
+      <button class="btn" data-cerrar>Cerrar</button>
+    </div>
+  </div>
+
+  <script src="libros.js"></script>
+  <script src="generos.js"></script>
+  <script src="descripciones.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
